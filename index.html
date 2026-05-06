@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصتك الاستثمارية</title>
+  <style>
+    :root{
+      --green:#0f7f73;
+      --green-dark:#09665d;
+      --gold:#d6b566;
+      --cream:#fbf4df;
+      --text:#222;
+      --muted:#666;
+      --white:#fff;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: "Tahoma", Arial, sans-serif;
+      background:var(--cream);
+      color:var(--text);
+    }
+
+    header{
+      background:#fffaf0;
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 6%;
+      box-shadow:0 2px 10px rgba(0,0,0,.04);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:800;
+      color:var(--green);
+    }
+
+    nav a{
+      margin:0 12px;
+      color:#444;
+      text-decoration:none;
+      font-size:15px;
+    }
+
+    .nav-btn{
+      background:var(--green);
+      color:white;
+      padding:13px 22px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    .hero{
+      background:var(--green);
+      color:white;
+      min-height:620px;
+      padding:70px 6%;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      gap:40px;
+    }
+
+    .hero h1{
+      font-size:64px;
+      margin:0 0 18px;
+      line-height:1.2;
+      font-weight:900;
+    }
+
+    .hero p{
+      font-size:24px;
+      line-height:1.8;
+      opacity:.95;
+    }
+
+    .store-row{
+      display:flex;
+      gap:14px;
+      margin:30px 0;
+      flex-wrap:wrap;
+    }
+
+    .store{
+      border:2px solid rgba(255,255,255,.8);
+      padding:14px 22px;
+      border-radius:10px;
+      font-size:20px;
+      font-weight:700;
+    }
+
+    .qr-box{
+      border:2px solid rgba(255,255,255,.7);
+      border-radius:14px;
+      padding:20px;
+      width:360px;
+      max-width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+    }
+
+    .qr{
+      background:white;
+      color:var(--green);
+      width:120px;
+      height:120px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:8px;
+      font-weight:900;
+    }
+
+    .phone{
+      background:#fff8e9;
+      width:310px;
+      height:520px;
+      border-radius:44px;
+      margin:auto;
+      box-shadow:0 25px 60px rgba(0,0,0,.22);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--green);
+      font-size:38px;
+      font-weight:900;
+      border:10px solid #eee;
+    }
+
+    section{
+      padding:80px 6%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:46px;
+      margin-bottom:45px;
+      font-weight:900;
+    }
+
+    .steps{
+      background:var(--green);
+      color:white;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:28px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:22px;
+      padding:36px 24px;
+      text-align:center;
+      min-height:230px;
+    }
+
+    .icon{
+      width:92px;
+      height:92px;
+      background:#fff8e9;
+      color:var(--green);
+      border-radius:22px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:42px;
+      margin:0 auto 20px;
+    }
+
+    .card h3{
+      font-size:26px;
+      margin:10px 0;
+    }
+
+    .card p{
+      font-size:17px;
+      line-height:1.8;
+      opacity:.9;
+    }
+
+    .buttons{
+      margin-top:40px;
+      display:flex;
+      justify-content:center;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:17px 42px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:800;
+      font-size:18px;
+    }
+
+    .btn-primary{
+      background:var(--green);
+      color:white;
+    }
+
+    .btn-gold{
+      background:var(--gold);
+      color:white;
+    }
+
+    .calculator{
+      background:linear-gradient(#fff8df, #fbf4df);
+    }
+
+    .calc-card{
+      background:white;
+      max-width:620px;
+      margin:auto;
+      padding:40px;
+      border-radius:26px;
+      box-shadow:0 20px 50px rgba(0,0,0,.08);
+      text-align:center;
+    }
+
+    .apy{
+      color:var(--green);
+      font-size:46px;
+      font-weight:900;
+    }
+
+    input[type="number"]{
+      width:100%;
+      padding:18px;
+      border-radius:12px;
+      border:1px solid #eadfbe;
+      font-size:28px;
+      text-align:center;
+      color:var(--green);
+      font-weight:800;
+      margin:20px 0;
+    }
+
+    input[type="range"]{
+      width:100%;
+      accent-color:var(--green);
+    }
+
+    .result{
+      margin-top:25px;
+      background:#fff7df;
+      padding:20px;
+      border-radius:14px;
+      font-size:24px;
+      font-weight:800;
+      color:var(--green);
+    }
+
+    .banks{
+      background:#fffaf0;
+    }
+
+    .bank-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:22px;
+    }
+
+    .bank{
+      background:white;
+      border-radius:16px;
+      padding:26px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,.05);
+      font-weight:800;
+      color:var(--green);
+    }
+
+    footer{
+      background:var(--green);
+      color:white;
+      padding:35px 6%;
+      text-align:center;
+    }
+
+    @media(max-width:900px){
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .hero h1{
+        font-size:42px;
+      }
+
+      .qr-box{
+        margin:auto;
+      }
+
+      .cards,
+      .bank-grid{
+        grid-template-columns:1fr;
+      }
+
+      nav{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ودائع</div>
+  <nav>
+    <a href="#">عن المنصة</a>
+    <a href="#">الحاسبة</a>
+    <a href="#">الأسئلة الشائعة</a>
+    <a href="#">تواصل معنا</a>
+  </nav>
+  <a href="#" class="nav-btn">سجل الآن</a>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>ربح بكرة، يبدأ اليوم</h1>
+    <p>حمّل التطبيق واختر المدة والمبلغ المناسب لك بسهولة وابدأ رحلتك الاستثمارية.</p>
+
+    <div class="store-row">
+      <div class="store">App Store</div>
+      <div class="store">Google Play</div>
+    </div>
+
+    <div class="qr-box">
+      <div>
+        <h3>امسح الرمز وحمّل التطبيق</h3>
+        <p>تابع أرباحك وودائعك من أي مكان</p>
+      </div>
+      <div class="qr">QR</div>
+    </div>
+  </div>
+
+  <div class="phone">
+    شعارك
+  </div>
+</section>
+
+<section class="steps">
+  <h2 class="section-title">كيف تبدأ؟</h2>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">✓</div>
+      <h3>افتح حسابك</h3>
+      <p>أنشئ حسابك خلال دقائق وابدأ باستخدام الخدمة بسهولة.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">▦</div>
+      <h3>صمم وديعتك</h3>
+      <p>اختر المبلغ والمدة المناسبة حسب أهدافك المالية.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">↗</div>
+      <h3>عظّم أرباحك</h3>
+      <p>تابع العوائد وأدر أموالك بطريقة واضحة وسهلة.</p>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <a href="#" class="btn btn-primary" style="background:white;color:var(--green)">ابدأ الآن</a>
+    <a href="#" class="btn btn-gold">احجز اجتماع لمنشأتك</a>
+  </div>
+</section>
+
+<section class="calculator">
+  <h2 class="section-title">احسب أرباحك</h2>
+
+  <div class="calc-card">
+    <div class="apy">4.00% APY</div>
+    <h3>كم مبلغ استثمارك؟</h3>
+
+    <input id="amount" type="number" value="5000000" min="1000" />
+    
+    <h3>مدة الاستثمار</h3>
+    <input id="days" type="range" min="7" max="365" value="7" />
+    <p><span id="daysText">7</span> يوم</p>
+
+    <div class="result">
+      الأرباح المتوقعة: <span id="profit">0</span> ريال
+    </div>
+  </div>
+</section>
+
+<section class="banks">
+  <h2 class="section-title">خيارات دفع وبنوك متعددة</h2>
+
+  <div class="bank-grid">
+    <div class="bank">البنك الأول</div>
+    <div class="bank">البنك الأهلي</div>
+    <div class="bank">مصرف الراجحي</div>
+    <div class="bank">بنك الرياض</div>
+    <div class="bank">مصرف الإنماء</div>
+    <div class="bank">بنك البلاد</div>
+    <div class="bank">البنك السعودي للاستثمار</div>
+    <div class="bank">BSF</div>
+  </div>
+</section>
+
+<footer>
+  جميع الحقوق محفوظة © 2026
+</footer>
+
+<script>
+  const amount = document.getElementById("amount");
+  const days = document.getElementById("days");
+  const daysText = document.getElementById("daysText");
+  const profit = document.getElementById("profit");
+
+  function calculate(){
+    const a = Number(amount.value || 0);
+    const d = Number(days.value || 0);
+    const annualRate = 0.04;
+    const result = (a * annualRate * d) / 365;
+
+    daysText.textContent = d;
+    profit.textContent = result.toLocaleString("ar-SA", {
+      maximumFractionDigits: 2
+    });
+  }
+
+  amount.addEventListener("input", calculate);
+  days.addEventListener("input", calculate);
+  calculate();
+</script>
+
+</body>
+</html>
